@@ -1567,7 +1567,12 @@
 
       const itemStart = trimmed.match(/^-\s*([a-z]{2,3})\s*:\s*(.*)$/);
       if (itemStart) {
-        current = { word: stripValue(itemStart[2]), nl: "", lang: itemStart[1] };
+        current = {
+          word: stripValue(itemStart[2]),
+          nl: "",
+          lang: itemStart[1],
+          sentence: section === "sentences",
+        };
         result[section].push(current);
         continue;
       }
@@ -2048,10 +2053,12 @@
   // Past de bewerking toe op de geladen woordenlijst. Bestaande items worden in place
   // gemuteerd: wordStats is op objectidentiteit gesleuteld, dus zo houdt een gewijzigd woord
   // zijn voortgang. De items van dit bestand blijven op hun oude plek in het deck staan.
-  function applyEditDraft(combined, entries) {
+  function applyEditDraft(combined, entries, sentence) {
     const { fileName, lang } = editDraft;
     const updated = entries.map((entry) => {
-      if (!entry.src) return { word: entry.word, nl: entry.nl, lang, file: fileName };
+      if (!entry.src) {
+        return { word: entry.word, nl: entry.nl, lang, file: fileName, sentence };
+      }
       entry.src.word = entry.word;
       entry.src.nl = entry.nl;
       entry.src.lang = lang;
@@ -2102,8 +2109,8 @@
     if (editDraft.isNew) {
       storedMeta.fileNames = storedMeta.fileNames.concat(editDraft.fileName);
     }
-    combinedWords = applyEditDraft(combinedWords, editDraft.words);
-    combinedSentences = applyEditDraft(combinedSentences, editDraft.sentences);
+    combinedWords = applyEditDraft(combinedWords, editDraft.words, false);
+    combinedSentences = applyEditDraft(combinedSentences, editDraft.sentences, true);
     fileChangedSinceRound = true;
     persistState({ fileNames: storedMeta.fileNames });
     closeEditScreen();
@@ -2345,11 +2352,16 @@
       .trim();
   }
 
-  function isCorrectAnswer(userInput, correctAnswer) {
+  // Bij een woord scheidt een komma de alternatieven ("pak, neem" of "twintig, 20"): elk
+  // deel op zich telt als goed. In een zin is een komma gewoon leesteken, dus daar zou dat
+  // splitsen "Nee, ik houd niet van wiskunde." in twee halve antwoorden hakken en de hele
+  // zin afkeuren. Het volledige antwoord is altijd goed, ongeacht welke van de twee.
+  function isCorrectAnswer(userInput, correctAnswer, allowAlternatives = true) {
     const normalizedInput = normalize(userInput);
     if (!normalizedInput) return false;
-    const alternatives = correctAnswer.split(",").map(normalize);
-    return alternatives.includes(normalizedInput);
+    if (normalize(correctAnswer) === normalizedInput) return true;
+    if (!allowAlternatives) return false;
+    return correctAnswer.split(",").map(normalize).includes(normalizedInput);
   }
 
   // ---------- Uitspraak (Web Speech API) ----------
@@ -2496,7 +2508,7 @@
       const heard = Array.from(e.results[0] || []).map((alt) => alt.transcript);
       // isCorrectAnswer doet al kleine letters, diacrieten, witruimte, afsluitende leestekens
       // en komma-synoniemen - precies wat er van een herkenner uit komt.
-      if (heard.some((text) => isCorrectAnswer(text, answerWord(item)))) {
+      if (heard.some((text) => isCorrectAnswer(text, answerWord(item), !item.sentence))) {
         showHeard("", false);
         handleResult(true, true);
         return;
@@ -2683,7 +2695,7 @@
   btnCheck.addEventListener("click", () => {
     if (answered) return;
     const item = currentItem();
-    if (isCorrectAnswer(answerInput.value, answerWord(item))) {
+    if (isCorrectAnswer(answerInput.value, answerWord(item), !item.sentence)) {
       handleResult(true, true);
       return;
     }
@@ -3140,6 +3152,8 @@
   function loadPendingDeck(data) {
     combinedWords = data.words;
     combinedSentences = data.sentences;
+    combinedWords.forEach((item) => { item.sentence = false; });
+    combinedSentences.forEach((item) => { item.sentence = true; });
     const allItems = combinedWords.concat(combinedSentences);
     wordStats = rebuildWordStats(allItems, data.wordStats);
     roundNumber = data.roundNumber;
