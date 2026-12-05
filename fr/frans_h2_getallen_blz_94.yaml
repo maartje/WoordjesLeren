@@ -1,0 +1,39 @@
+lesson: 2
+words:
+  - fr: vingt
+    nl: "20"
+  - fr: vingt-et-un
+    nl: "21"
+  - fr: vingt-deux
+    nl: "22"
+  - fr: vingt-trois
+    nl: "23"
+  - fr: vingt-quatre
+    nl: "24"
+  - fr: vingt-cinq
+    nl: "25"
+  - fr: vingt-six
+    nl: "26"
+  - fr: vingt-sept
+    nl: "27"
+  - fr: vingt-huit
+    nl: "28"
+  - fr: vingt-neuf
+    nl: "29"
+  - fr: trente
+    nl: "30"
+  - fr: quarante
+    nl: "40"
+  - fr: cinquante
+    nl: "50"
+  - fr: soixante
+    nl: "60"
+  - fr: soixante-dix
+    nl: "70"
+  - fr: quatre-vingts
+    nl: "80"
+  - fr: quatre-vingt-dix
+    nl: "90"
+  - fr: cent
+    nl: "100"
+sentences: []

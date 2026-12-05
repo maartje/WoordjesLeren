@@ -1,0 +1,17 @@
+lesson: 3
+words:
+  - fr: lundi
+    nl: maandag
+  - fr: mardi
+    nl: dinsdag
+  - fr: mercredi
+    nl: woensdag
+  - fr: jeudi
+    nl: donderdag
+  - fr: vendredi
+    nl: vrijdag
+  - fr: samedi
+    nl: zaterdag
+  - fr: dimanche
+    nl: zondag
+sentences: []

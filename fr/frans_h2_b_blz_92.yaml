@@ -1,0 +1,49 @@
+lesson: 2
+words:
+  - fr: la pizza
+    nl: de pizza
+  - fr: le fromage
+    nl: de kaas
+  - fr: le jambon
+    nl: de ham
+  - fr: la viande
+    nl: het vlees
+  - fr: le poisson
+    nl: de vis
+  - fr: c'est bon
+    nl: het is lekker
+  - fr: bon appétit
+    nl: eet smakelijk
+  - fr: j'ai soif
+    nl: ik heb dorst
+  - fr: il y a
+    nl: er is, er zijn
+  - fr: encore
+    nl: nog (meer)
+  - fr: adorer
+    nl: dol zijn op
+  - fr: préférer
+    nl: liever hebben
+  - fr: organiser
+    nl: organiseren
+  - fr: inviter
+    nl: uitnodigen
+  - fr: rentrer
+    nl: naar huis gaan
+  - fr: l'ami, l'amie
+    nl: de vriend, de vriendin
+  - fr: d'accord
+    nl: okee
+  - fr: aussi
+    nl: ook
+  - fr: c'est qui
+    nl: wie is dat
+  - fr: je ne sais pas
+    nl: ik weet het niet
+sentences:
+  - fr: Tu aimes le kebab?
+    nl: Houd jij van kebab?
+  - fr: Non, je déteste le kebab.
+    nl: Nee, ik heb een hekel aan kebab.
+  - fr: Je préfère les pizzas.
+    nl: Ik heb liever pizza.

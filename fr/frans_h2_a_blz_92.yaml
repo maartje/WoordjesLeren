@@ -1,0 +1,59 @@
+lesson: 2
+words:
+  - fr: le restaurant
+    nl: het restaurant
+  - fr: la carte
+    nl: de (menu)kaart
+  - fr: l'addition (v)
+    nl: de rekening
+  - fr: je prends
+    nl: ik neem
+  - fr: pour moi
+    nl: voor mij
+  - fr: la glace
+    nl: het ijs(je)
+  - fr: le thé
+    nl: de thee
+  - fr: le coca
+    nl: de cola
+  - fr: le sandwich
+    nl: het (belegde) broodje
+  - fr: la salade
+    nl: de salade
+  - fr: détester
+    nl: een hekel hebben aan
+  - fr: commencer
+    nl: beginnen
+  - fr: parler
+    nl: praten
+  - fr: manger
+    nl: eten
+  - fr: payer
+    nl: betalen
+  - fr: après
+    nl: na, daarna
+  - fr: dans
+    nl: in
+  - fr: il fait chaud
+    nl: het is warm
+  - fr: je comprends
+    nl: ik begrijp het
+  - fr: les toilettes (v mv)
+    nl: de wc
+sentences:
+  - fr: Monsieur, la carte s'il vous plait.
+    nl: Meneer, de (menu)kaart alstublieft.
+  - fr: Voilà.
+    nl: Alstublieft.
+  - fr: Un coca et un thé, s'il vous plait.
+    nl: Een cola en een thee alstublieft.
+  - fr: Où sont les toilettes ?
+    nl: Waar is de wc?
+  - fr: C'est là-bas.
+    nl: Dat is daarginds.
+  - fr: Madame, l'addition s'il vous plait.
+    nl: Mevrouw, de rekening alstublieft.
+  - fr: Merci et au revoir.
+    nl: Bedankt en tot ziens.
+  - fr: De rien. Au revoir.
+    nl: Graag gedaan. Tot ziens.

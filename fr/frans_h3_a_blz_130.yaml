@@ -1,0 +1,51 @@
+lesson: 3
+words:
+  - fr: l'école (v)
+    nl: de school
+  - fr: la classe
+    nl: de klas
+  - fr: l'élève (m/v)
+    nl: de leerling
+  - fr: le/la prof
+    nl: de leraar, de lerares
+  - fr: le cours
+    nl: de les
+  - fr: l'anglais (m)
+    nl: Engels
+  - fr: les maths (v mv)
+    nl: wiskunde
+  - fr: l'histoire (v)
+    nl: geschiedenis
+  - fr: la biologie
+    nl: biologie
+  - fr: la matière
+    nl: het schoolvak
+  - fr: tu veux
+    nl: jij wilt, wil je
+  - fr: le contrôle
+    nl: het proefwerk
+  - fr: partir
+    nl: weggaan, vertrekken
+  - fr: d'abord
+    nl: eerst
+  - fr: après
+    nl: na, daarna
+  - fr: c'est nul
+    nl: het is waardeloos, slecht
+  - fr: à midi
+    nl: om 12 uur 's middags
+  - fr: l'après-midi (m)
+    nl: \'s middags
+  - fr: la cantine
+    nl: de kantine
+  - fr: je finis
+    nl: ik ben klaar
+sentences:
+  - fr: Tu as quelles matières le mardi?
+    nl: Welke vakken heb je op dinsdag?
+  - fr: Le mardi, j'ai biologie et maths.
+    nl: Dinsdag heb ik biologie en wiskunde.
+  - fr: Quelle heure est-il?
+    nl: Hoe laat is het?
+  - fr: Il est huit heures moins le quart.
+    nl: Het is kwart voor acht.
