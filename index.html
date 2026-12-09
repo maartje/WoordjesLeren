@@ -231,6 +231,19 @@
     display: flex;
     justify-content: space-between;
   }
+  /* De score is ook de uitgang: wie halverwege wil stoppen, klikt erop en ziet meteen het
+     eindscherm van deze ronde. Hij moet dus als knop werken maar als de tekst ernaast lezen,
+     dus gaan de opmaak en het meegroeien van de basisknop er weer af. */
+  .btn-score-link {
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-decoration: underline;
+    padding: 0;
+    border-radius: 0;
+    flex: 0 0 auto;
+  }
+  .btn-score-link:hover { background: none; filter: none; color: var(--text); }
   .prompt {
     display: flex;
     align-items: center;
@@ -1111,7 +1124,8 @@
   <div id="screen-quiz" class="hidden">
     <div class="progress">
       <span id="progress-text"></span>
-      <span id="score-text"></span>
+      <button class="btn-score-link" id="score-text" type="button"
+              title="Ronde afsluiten en score bekijken"></button>
     </div>
     <div class="prompt">
       <span class="prompt-text" id="prompt-text"></span>
@@ -2758,6 +2772,16 @@
   });
 
   btnNext.addEventListener("click", goToNextItem);
+
+  // De score in de voortgangsbalk is ook de uitgang: een klik sluit de ronde af bij het
+  // woord waar je bent. Net als bij een uitgespeelde ronde tellen alleen de beantwoorde
+  // woorden mee, dus het eindscherm hoeft hier niets anders te doen.
+  scoreText.addEventListener("click", () => {
+    cancelAutoAdvance();
+    if (speechSupported) window.speechSynthesis.cancel();
+    stopRecognition();
+    showEndScreen();
+  });
 
   // ---------- End screen ----------
   function showEndScreen() {
